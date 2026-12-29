@@ -39,11 +39,11 @@ Commands differ by OS and shell; use your usual file manager or archive tool. No
 
 ## Optional linked skills
 
-The router and runbook name stage skills such as `idea-refine`, `spec-driven-development`, `incremental-implementation`, `prove-it-works` and `code-review`. They are optional. Each says what to do when one is unavailable: say what is missing and perform the scoped step directly when possible, or use the named fallback. Provenance of the original stage bundle is in the [router's Provenance section](skills/dev-workflow-router/SKILL.md#provenance).
+The router and runbook name stage skills such as `idea-refine`, `spec-driven-development`, `incremental-implementation`, `prove-it-works` and `code-review`. They are optional. The runbook and router give a general fallback: when a named skill is unavailable, say briefly what is missing and perform the same scoped stage directly, with equivalent real-artifact verification (no proof, no Done). Some entries carry extra hints, such as `tdd` and `diagnosing-bugs` in Build; not every linked skill has its own explicitly named fallback. Provenance of the original stage bundle is in the [router's Provenance section](skills/dev-workflow-router/SKILL.md#provenance).
 
 ## Optional second brain
 
-Notes are optional: Vellwyn, Obsidian, another note store, or none. The public skills are backend-neutral. Pass a backend path or `OBSIDIAN_VAULT_PATH` for Obsidian-style notes, or use a connected tool for Vellwyn-style stores. If none is supplied, the skill proceeds without one. (The maintainer's local install presets Vellwyn; that personal preset is not part of this repo.)
+Notes are optional: Vellwyn, Obsidian, another note store, or none. The public skills are backend-neutral. Pass a backend path or `OBSIDIAN_VAULT_PATH` for Obsidian-style notes, or use a connected tool for Vellwyn-style stores. If none is supplied, the skill proceeds safely without one, and asks which backend to use only when relevant context is needed and the backend is unknown — never for optional notes when they are not needed. (The maintainer's local install presets Vellwyn; that personal preset is not part of this repo.)
 
 ## Permissions and safety
 

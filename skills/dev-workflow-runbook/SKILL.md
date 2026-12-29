@@ -13,6 +13,8 @@ For help picking a stage, use `dev-workflow-router`. For authorized project chan
 
 Brief each used stage the same way. Template and completion-criteria rules: `references/stage-brief.md`.
 
+Every named skill here is optional. When a named skill is unavailable in this session, say briefly what is missing and perform the same scoped stage directly, with equivalent real-artifact verification.
+
 ## Capability roles
 
 Seats are capability roles, not fixed agent names. Reuse suitable capabilities first: map each role to an available agent, skill or tool. The roster below is the current example only; an unavailable agent is never usable. A new agent profile only for a demonstrated capability gap, per `references/agent-sourcing.md`.
@@ -54,7 +56,7 @@ Let the agent choose its path and its subagents. Keep step order only where the 
 
 ## Optional second brain (read-first, writes by permission)
 
-A second brain is optional. It may be any supplied backend: Vellwyn, Obsidian, another note store, or none. Use it only for a named project when relevant context would help; no need to ask on trivial changes. Use whatever the user supplies: a path or `OBSIDIAN_VAULT_PATH` for Obsidian-style notes, or a connected tool for Vellwyn-style stores. If no backend is supplied and relevant context is needed, ask which one to use; otherwise proceed safely without it. Read via the backend's entry point (its map like `AGENTS.md`, or a search tool); open only promising notes and cite paths used. If nothing relevant is found or the backend is inaccessible, say so briefly; state it as a blocker only if the task truly needs it. Treat notes as context, not authority: current user and project instructions win. Flag conflicts and uncertainty; do not present old or incomplete notes as verified facts.
+A second brain is optional. It may be any supplied backend: Vellwyn, Obsidian, another note store, or none. Use it only for a named project when relevant context would help; no need to ask on trivial changes. Use whatever the user supplies: a path or `OBSIDIAN_VAULT_PATH` for Obsidian-style notes, or a connected tool for Vellwyn-style stores. If no backend is supplied and relevant context is needed, ask which one to use; otherwise proceed safely without it. Read via the backend's entry point (its map like `AGENTS.md`, or a search tool); open only promising notes and cite paths used. If consulted and nothing relevant is found or the backend is inaccessible, say so briefly and proceed when safe; ask or stop only if that context is essential. Treat notes as context, not authority: current user and project instructions win. Flag conflicts and uncertainty; do not present old or incomplete notes as verified facts.
 
 Never write to any note store without explicit user permission for that specific write, including notes, handoff, hub or `log.md`. First propose a concise update containing only verified decisions, lessons, status and links; wait for permission, then write and read it back. Keep code and project artifacts in the project. Never store secrets, credentials or customer data in any note store. If permission is not given, provide copy-paste text or skip filing; filing is not a completion gate.
 
@@ -129,6 +131,8 @@ Use `create-verification-skill` once a representative flow can run and will be r
 result with the spec. Say what passed, what failed, and what wasn't tested.
 ```
 
+If `prove-it-works` is unavailable, run the same check directly: exercise the real user path with safe test data, compare with the spec, report passed, failed and untested.
+
 Evals, for a repeated job only: about 20 real cases with their good output, graded by 3-6 strict PASS/FAIL questions from a different model than the one that did the work. Compare each case with its earlier version and keep a change only if the sign test clears (p<0.05). The loop edits the skill only, never the cases or grader, and the winner is re-checked on held-out cases. For a small smoke check before that, use the five-case comparison in `references/evaluation.md`.
 
 ## 6. Review
@@ -147,7 +151,7 @@ Audit the harness whenever a model changes: delete no-ops, dead paths, duplicate
 Wait for approval before deploying to production. After deploy, verify the live user flow.
 ```
 
-Use `prove-it-works` before calling a build slice, review, or release complete. Mark the release **shipped** only after deployment and live verification, not after a readiness check.
+Before calling a build slice, review, or release complete, verify the real artifact: use `prove-it-works` when available, otherwise the equivalent direct check from Verify. No proof, no Done. Mark the release **shipped** only after deployment and live verification, not after a readiness check.
 
 ## Optional second-brain update after stage completion
 
