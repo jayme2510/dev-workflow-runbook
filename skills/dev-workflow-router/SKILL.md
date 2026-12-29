@@ -7,7 +7,7 @@ description: "Pick the next stage when starting or resuming a project or signifi
 
 Load only the skill for the current stage. If the user asks what comes next without asking you to act, recommend the next step and stop.
 
-Route by risk and clarity. A small, clear, authorized task in a named or clearly scoped file or component may go straight through Build and Verify in the same turn: no forced Idea, Spec or Plan. Keep the explicit stage approval gates below whenever those stages are used, and never skip higher-priority permissions or high-risk approval (vault, push, production, deploy).
+Route by risk and clarity. A small, clear, authorized task in a named or clearly scoped file or component may go straight through Build and Verify in the same turn: no forced Idea, Spec or Plan. Keep the explicit stage approval gates below whenever those stages are used, and never skip higher-priority permissions or high-risk approval (second-brain write, push, production, deploy).
 
 | Stage | Skill | When to use |
 |---|---|---|
@@ -25,12 +25,12 @@ Route by risk and clarity. A small, clear, authorized task in a named or clearly
 - If the named project has no directory yet, run the runbook's Bootstrap step before Stage 1.
 - Tooling, config and skill maintenance has no spec and no stage. Do not route it.
 - Resume from the approved spec, task list or configured tracker, and any project hub the user supplies. The hub is a progress record, not the source of requirements. If records conflict, flag the conflict before acting.
-- When prior project context or experience is relevant, consult the Obsidian vault map and search relevant note titles and paths before browsing; open only promising notes and cite their paths. Treat old notes as context, not current requirements; flag conflicts and uncertainty. If nothing relevant is found, say so and continue when safe. Check current official sources when facts may have changed; skip vault search when unrelated to the task.
+- When prior project context or experience is relevant, consult the optional second brain (Vellwyn, Obsidian or whichever backend the user supplies; none is fine) using its entry point or search tool; open only promising notes and cite their paths. Treat old notes as context, not current requirements; flag conflicts and uncertainty. If nothing relevant is found or the backend is inaccessible, say so briefly and continue from project sources; treat it as a blocker only if the task truly needs it. Check current official sources when facts may have changed; skip second-brain search when unrelated to the task or on trivial changes.
 - For test-first logic, use `tdd` only if available in this session. Otherwise capture the expected behavior in a failing test or self-check, make it pass, and rerun it. For debugging, use `diagnosing-bugs` if available. Otherwise reproduce the failure, isolate the cause, fix it, and rerun the failing check. A small fix does not need the full pipeline.
 - Use `constraint-driven-development` when the project needs a quality contract; read an existing `CONSTRAINTS.md` first. Use `domain-modeling` for disputed terms, `how` for runtime flow, and `why` for recorded rationale.
 - Use `security-and-hardening` for defensive checks at trust boundaries. Use `create-verification-skill` for a reusable app driver, `maintain-verification-skill` when that driver drifts, and `benchmark-checklist` when reporting measured performance.
 - Use `writing-for-agents` for agent instructions, or `technical-writing` for reader-facing docs. Only load optional skills if available; otherwise say what's missing and perform the scoped step directly when possible.
-- For a named project, consult relevant Obsidian context using the runbook's read-first rules; cite paths, report no results or inaccessible vault, and treat current user/project instructions as authoritative. Flag conflicts and uncertainty. Never write vault content without explicit permission; propose concise verified updates and never include secrets. Use `dev-workflow-runbook` for stage prompts and optional, permission-gated Obsidian updates.
+- For a named project, consult relevant second-brain context using the runbook's read-first rules; cite paths, report no results or an inaccessible backend only when it blocks the task, and treat current user/project instructions as authoritative. Flag conflicts and uncertainty. Never write second-brain content without explicit per-write permission; propose concise verified updates and never include secrets or customer data. Use `dev-workflow-runbook` for stage prompts and optional, permission-gated second-brain updates.
 
 ## Provenance
 

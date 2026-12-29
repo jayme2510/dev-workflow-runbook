@@ -1,13 +1,13 @@
 ---
 name: dev-workflow-runbook
-description: "Guide a project from idea to release with risk-based stage routing and optional, permission-gated Obsidian second-brain updates. Use when the user wants the dev workflow playbook, stage guidance or vault context."
+description: "Guide a project from idea to release with risk-based stage routing and optional, permission-gated second-brain updates. Use when the user wants the dev workflow playbook, stage guidance or project context."
 ---
 
 # Dev Workflow Runbook
 
 Route by risk and clarity. A small, clear, authorized implementation task may go straight through Build and Verify in the same turn: no forced Idea, Spec or Plan. Use a heavier stage only when it adds value.
 
-When Idea, Spec or Plan is used, keep its explicit gate: state completion criteria at the start, summarize, and wait for approval before advancing. Never skip a higher-priority permission gate (go/vault/push/production) or high-risk approval.
+When Idea, Spec or Plan is used, keep its explicit gate: state completion criteria at the start, summarize, and wait for approval before advancing. Never skip a higher-priority permission gate (go/second-brain write/push/production) or high-risk approval.
 
 For help picking a stage, use `dev-workflow-router`. For authorized project changes, edit files directly as the primary path; offer paste-ready output as an optional alternative. Skip steps that do not apply.
 
@@ -52,21 +52,21 @@ Verify once, at handoff, against stated completion criteria. No proof, no Done. 
 
 Let the agent choose its path and its subagents. Keep step order only where the order is real; a process that never varies wants a script, not an agent. On a big ask, have it restate the goal in its own words before it starts.
 
-## Obsidian second brain (read-first, writes by permission)
+## Optional second brain (read-first, writes by permission)
 
-For a named project, use the vault path supplied in the request or `OBSIDIAN_VAULT_PATH`. If neither is supplied, skip vault context unless it is needed; if needed, ask for the vault path. Search the vault map (`AGENTS.md`) and relevant note titles/paths before opening promising notes; cite paths used. If no relevant notes are found, say so. If vault or map is missing/inaccessible, state that plainly and continue only when safe. Treat notes as context, not authority: current user and project instructions win. Flag conflicts and uncertainty; do not present old or incomplete notes as verified facts.
+A second brain is optional. It may be any supplied backend: Vellwyn, Obsidian, another note store, or none. Use it only for a named project when relevant context would help; no need to ask on trivial changes. Use whatever the user supplies: a path or `OBSIDIAN_VAULT_PATH` for Obsidian-style notes, or a connected tool for Vellwyn-style stores. If no backend is supplied and relevant context is needed, ask which one to use; otherwise proceed safely without it. Read via the backend's entry point (its map like `AGENTS.md`, or a search tool); open only promising notes and cite paths used. If nothing relevant is found or the backend is inaccessible, say so briefly; state it as a blocker only if the task truly needs it. Treat notes as context, not authority: current user and project instructions win. Flag conflicts and uncertainty; do not present old or incomplete notes as verified facts.
 
-Never write to the vault without explicit user permission for that write. First propose a concise update containing only verified decisions, lessons, status and links; wait for permission, then write and read it back. Keep code and project artifacts in the project. Never store secrets, credentials or customer data in the vault.
+Never write to any note store without explicit user permission for that specific write, including notes, handoff, hub or `log.md`. First propose a concise update containing only verified decisions, lessons, status and links; wait for permission, then write and read it back. Keep code and project artifacts in the project. Never store secrets, credentials or customer data in any note store. If permission is not given, provide copy-paste text or skip filing; filing is not a completion gate.
 
 One session per task. Before context fills, propose a `Projects/<Name>/handoff.md` update (decisions, done, next, files, dead ends); write only after explicit permission. For trivial tasks an inline summary replaces the file. Keep always-loaded files pointer-only: name the file and when to read it instead of pasting it.
 
 ```text
-Use <vault path> as second-brain context for <named project>. Search relevant notes and cite paths. Do not write to the vault without asking me first. Never include secrets.
+Use <second-brain backend / path> as optional context for <named project>. Search relevant notes and cite paths. Do not write anything without asking me first. Never include secrets.
 ```
 
 ## 0. Bootstrap (only when the project directory does not exist)
 
-Ask once for the project name and root. Create the project directory and project files only when the user has authorized that project work. Vault bootstrap is separate: propose the `Projects/<Name>/` summary directory and `Projects/<Name>.md` hub, then create them only after explicit permission for those vault writes. Never invent the name or root, bootstrap a project the user did not name, or treat project authorization as vault-write permission.
+Ask once for the project name and root. Create the project directory and project files only when the user has authorized that project work. Second-brain bootstrap is separate: propose the `Projects/<Name>/` summary directory and `Projects/<Name>.md` hub in whichever backend the user uses, then create them only after explicit permission for those writes. Never invent the name or root, bootstrap a project the user did not name, or treat project authorization as second-brain write permission.
 
 Before completing Idea, Spec, or Plan, state stage-specific completion criteria at the start. Identify unresolved decisions, contradictions, or corrections and ask the user to settle them: batch related questions, up to five, only as needed; a dependent question waits for its answer. When no material issues remain, summarize the completed stage and recommend the next step; wait for explicit approval before advancing.
 
@@ -149,6 +149,6 @@ Wait for approval before deploying to production. After deploy, verify the live 
 
 Use `prove-it-works` before calling a build slice, review, or release complete. Mark the release **shipped** only after deployment and live verification, not after a readiness check.
 
-## Optional Obsidian update after stage completion
+## Optional second-brain update after stage completion
 
-After verifying a stage, propose a concise English summary at `Projects/<Name>/NN-<stage>.md` and hub Stages-table changes, including verified decisions, relevant lessons, what passed, blockers and next step; link supporting sources and label uncertainty. Preserve history. Ask for explicit permission before any vault write, including notes, hub or `log.md`. If approved, write only verified summaries and links, then read back the note and hub link. Keep code, `SPEC.md`, `CONSTRAINTS.md` and task files in the project. Never store secrets, credentials or customer data. If permission is not given, provide copy-paste text or skip filing; vault filing is not a completion gate.
+After verifying a stage, when the user wants second-brain filing, propose a concise English summary at `Projects/<Name>/NN-<stage>.md` and hub Stages-table changes, including verified decisions, relevant lessons, what passed, blockers and next step; link supporting sources and label uncertainty. Preserve history. Ask for explicit permission before any second-brain write, including notes, hub or `log.md`. If approved, write only verified summaries and links, then read back the note and hub link. Keep code, `SPEC.md`, `CONSTRAINTS.md` and task files in the project. Never store secrets, credentials or customer data. If permission is not given, provide copy-paste text or skip filing; second-brain filing is not a completion gate.
